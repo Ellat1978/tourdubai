@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   Calendar,
   Users,
@@ -44,6 +45,7 @@ export default function BookingWidget({
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [comment, setComment] = useState("");
+  const [agreed, setAgreed] = useState(true);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [orderSuccess, setOrderSuccess] = useState<string | null>(null);
@@ -62,6 +64,10 @@ export default function BookingWidget({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!agreed) {
+      setErrorMsg("Подтвердите согласие с политикой конфиденциальности и офертой");
+      return;
+    }
     setErrorMsg(null);
     setIsSubmitting(true);
 
@@ -330,6 +336,25 @@ export default function BookingWidget({
             onChange={(e) => setComment(e.target.value)}
             className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
           />
+
+          <label className="flex items-start gap-2 text-xs text-slate-500">
+            <input
+              type="checkbox"
+              checked={agreed}
+              onChange={(e) => setAgreed(e.target.checked)}
+              className="mt-0.5 rounded border-slate-300 text-sky-600 focus:ring-sky-500"
+            />
+            <span>
+              Согласен с{" "}
+              <Link href="/offer" className="text-sky-600 underline">
+                офертой
+              </Link>{" "}
+              и{" "}
+              <Link href="/privacy" className="text-sky-600 underline">
+                политикой конфиденциальности
+              </Link>
+            </span>
+          </label>
 
           {errorMsg && (
             <p className="rounded-lg bg-red-50 p-2.5 text-xs font-medium text-red-600">

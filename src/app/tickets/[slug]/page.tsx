@@ -11,8 +11,15 @@ import {
   AlertCircle,
   Navigation,
 } from "lucide-react";
-import { getTicketBySlug, TICKETS, SITE_CONFIG } from "@/data/tickets";
+import {
+  getTicketBySlug,
+  getMinAdultPriceRub,
+  convertAedToRub,
+  formatRub,
+  TICKETS,
+} from "@/data/tickets";
 import { getLiveAedRate } from "@/lib/currency";
+import { SITE_URL } from "@/lib/site";
 import BookingWidget from "@/components/BookingWidget";
 import TicketImage from "@/components/TicketImage";
 
@@ -31,9 +38,32 @@ export async function generateMetadata({
   const ticket = getTicketBySlug(slug);
   if (!ticket) return { title: "Билет не найден" };
 
+  const rateInfo = await getLiveAedRate();
+  const minPrice = getMinAdultPriceRub(ticket, rateInfo.effectiveRate);
+
+  const title = `${ticket.title} — билеты от ${formatRub(minPrice)} в рублях`;
+  const description = `${ticket.subtitle}. Официальные электронные билеты в рублях с оплатой картами РФ и по СБП.`;
+
   return {
-    title: `${ticket.title} — купить билет в рублях | ${SITE_CONFIG.brandName}`,
-    description: ticket.subtitle,
+    title,
+    description,
+    alternates: {
+      canonical: `/tickets/${ticket.slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${SITE_URL}/tickets/${ticket.slug}`,
+      type: "website",
+      images: [
+        {
+          url: ticket.image,
+          width: 1600,
+          height: 1000,
+          alt: ticket.title,
+        },
+      ],
+    },
   };
 }
 
@@ -50,14 +80,75 @@ export default async function TicketPage({
   }
 
   const rateInfo = await getLiveAedRate();
+  const prices = ticket.tariffs.map((t) =>
+    convertAedToRub(t.adultAed, rateInfo.effectiveRate)
+  );
+  const lowPrice = Math.min(...prices);
+  const highPrice = Math.max(...prices);
+
   const now = new Date();
   const minDate = now.toISOString().split("T")[0];
   const defaultDate = new Date(now.getTime() + 86400000)
     .toISOString()
     .split("T")[0];
 
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: ticket.title,
+    description: ticket.subtitle,
+    image: `${SITE_URL}${ticket.image}`,
+    category: ticket.category,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "RUB",
+      lowPrice,
+      highPrice,
+      offerCount: ticket.tariffs.length,
+      availability: "https://schema.org/InStock",
+      url: `${SITE_URL}/tickets/${ticket.slug}`,
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: ticket.rating,
+      reviewCount: ticket.reviewsCount,
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Главная",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: ticket.title,
+        item: `${SITE_URL}/tickets/${ticket.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">
         <Link
           href="/"

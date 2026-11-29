@@ -1,6 +1,7 @@
 import { MessageCircle, Send, Star, Quote } from "lucide-react";
 import { getLiveAedRate } from "@/lib/currency";
 import { REVIEWS, SITE_CONFIG } from "@/data/tickets";
+import { SITE_URL } from "@/lib/site";
 import HomeShowcase from "@/components/HomeShowcase";
 
 export const revalidate = 3600;
@@ -8,8 +9,63 @@ export const revalidate = 3600;
 export default async function HomePage() {
   const rateInfo = await getLiveAedRate();
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Как я получу билеты после заказа?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Мы отправляем официальный электронный билет с QR-кодом (PDF) на ваш Email и дублируем в WhatsApp или Telegram. Печатать ничего не нужно — просто покажите экран телефона на входе в парк.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "За сколько дней лучше покупать билеты?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "В Музей Будущего и на закат в Бурдж-Халифа (16:00–18:30) билеты лучше бронировать за 5–10 дней. В аквапарк Atlantis, Ferrari World, IMG Worlds и на пустынное сафари можно оформить заказ даже за 1 день до визита.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Можно ли заказать индивидуальный трансфер до парка?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Да, при оформлении билета напишите в комментарии название вашего отеля в Дубае, и мы организуем комфортный трансфер туда и обратно.",
+        },
+      },
+    ],
+  };
+
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "TravelAgency",
+    name: `${SITE_CONFIG.brandName}.ru`,
+    url: SITE_URL,
+    image: `${SITE_URL}/images/hero-dubai.jpg`,
+    email: SITE_CONFIG.email,
+    description: SITE_CONFIG.tagline,
+    sameAs: [SITE_CONFIG.telegramUrl, SITE_CONFIG.whatsappUrl],
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(orgSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
       <HomeShowcase aedRate={rateInfo.effectiveRate} cbrRate={rateInfo.cbrRate} />
 
       <section className="border-t border-slate-200 bg-white py-14">
