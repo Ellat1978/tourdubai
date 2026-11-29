@@ -23,12 +23,14 @@ interface BookingWidgetProps {
   ticket: TicketItem;
   minDate: string;
   defaultDate: string;
+  aedRate: number;
 }
 
 export default function BookingWidget({
   ticket,
   minDate,
   defaultDate,
+  aedRate,
 }: BookingWidgetProps) {
   const [selectedTariffId, setSelectedTariffId] = useState(
     ticket.tariffs[0].id
@@ -50,9 +52,11 @@ export default function BookingWidget({
   const selectedTariff =
     ticket.tariffs.find((t) => t.id === selectedTariffId) || ticket.tariffs[0];
 
-  const adultPriceRub = convertAedToRub(selectedTariff.adultAed);
+  const adultPriceRub = convertAedToRub(selectedTariff.adultAed, aedRate);
   const childPriceRub =
-    selectedTariff.childAed > 0 ? convertAedToRub(selectedTariff.childAed) : 0;
+    selectedTariff.childAed > 0
+      ? convertAedToRub(selectedTariff.childAed, aedRate)
+      : 0;
 
   const totalRub = adults * adultPriceRub + children * childPriceRub;
 
@@ -104,16 +108,17 @@ export default function BookingWidget({
           Заказ №{orderSuccess} принят!
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-slate-700">
-          Мы уже получили вашу заявку на <strong>{ticket.title}</strong> ({date}).
-          В ближайшее время менеджер свяжется с вами в WhatsApp/Telegram (
-          {customerPhone}), направит ссылку на оплату и пришлёт электронные билеты.
+          Мы уже получили вашу заявку на <strong>{ticket.title}</strong> ({date}
+          ). В ближайшее время менеджер свяжется с вами в WhatsApp/Telegram (
+          {customerPhone}), направит ссылку на оплату и пришлёт электронные
+          билеты.
         </p>
         <div className="mt-5 flex flex-col gap-2">
           <a
             href={SITE_CONFIG.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-700"
           >
             <MessageCircle className="h-4 w-4" />
             Написать в WhatsApp для ускорения
@@ -180,9 +185,9 @@ export default function BookingWidget({
                   {tariff.description}
                 </p>
                 <div className="mt-2 text-xs font-semibold text-sky-700">
-                  Взрослый: {formatRub(convertAedToRub(tariff.adultAed))}
+                  Взрослый: {formatRub(convertAedToRub(tariff.adultAed, aedRate))}
                   {tariff.childAed > 0 &&
-                    ` • Детский: ${formatRub(convertAedToRub(tariff.childAed))}`}
+                    ` • Детский: ${formatRub(convertAedToRub(tariff.childAed, aedRate))}`}
                 </div>
               </button>
             );
@@ -283,7 +288,10 @@ export default function BookingWidget({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="mt-6 space-y-3 border-t border-slate-100 pt-5">
+        <form
+          onSubmit={handleSubmit}
+          className="mt-6 space-y-3 border-t border-slate-100 pt-5"
+        >
           <h4 className="text-sm font-bold text-slate-900">
             Данные для отправки билетов
           </h4>
@@ -355,7 +363,7 @@ export default function BookingWidget({
       )}
 
       <div className="mt-4 flex items-center justify-center gap-2 text-xs text-slate-500">
-        <ShieldCheck className="h-4 w-4 text-emerald-600 shrink-0" />
+        <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" />
         <span>Официальные билеты • Поддержка на русском</span>
       </div>
     </div>

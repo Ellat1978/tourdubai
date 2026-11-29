@@ -2,8 +2,7 @@ export const SITE_CONFIG = {
   brandName: "TourDubai",
   domain: "tourdubai.ru",
   tagline: "Билеты в парки и экскурсии в ОАЭ с оплатой в рублях",
-  // Курс дирхама с учётом конвертации (меняйте здесь — цены обновятся на всём сайте)
-  aedToRubRate: 28.0,
+  aedToRubRate: 23.52,
   whatsappUrl: "https://wa.me/971500000000",
   telegramUrl: "https://t.me/tourdubai_support",
   phoneDisplay: "+7 (999) 000-00-00",
@@ -11,14 +10,19 @@ export const SITE_CONFIG = {
   workHours: "Ежедневно 09:00 – 22:00 (по Дубаю)",
 };
 
-export function convertAedToRub(aed: number): number {
-  const raw = aed * SITE_CONFIG.aedToRubRate;
-  return Math.ceil(raw / 50) * 50;
+export function convertAedToRub(
+  aed: number,
+  rate: number = SITE_CONFIG.aedToRubRate
+): number {
+  const raw = aed * rate;
+  return Math.ceil(raw / 100) * 100;
 }
 
 export function formatRub(amount: number): string {
   return new Intl.NumberFormat("ru-RU").format(amount) + " ₽";
 }
+
+export type Emirate = "Все" | "Дубай" | "Абу-Даби";
 
 export type Category =
   | "Все"
@@ -41,6 +45,7 @@ export interface TicketItem {
   slug: string;
   title: string;
   subtitle: string;
+  emirate: Exclude<Emirate, "Все">;
   category: Exclude<Category, "Все">;
   location: string;
   duration: string;
@@ -71,7 +76,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "burj-khalifa",
     title: "Бурдж-Халифа (At The Top)",
-    subtitle: "Подъём на смотровые площадки 124, 125 и 148 этажей самого высокого здания мира",
+    subtitle:
+      "Подъём на смотровые площадки 124, 125 и 148 этажей самого высокого здания мира",
+    emirate: "Дубай",
     category: "Смотровые площадки",
     location: "Downtown Dubai, вход из Dubai Mall",
     duration: "1–2 часа",
@@ -99,7 +106,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "148-sky",
         name: "At The Top SKY (148 + 125 + 124 этажи)",
-        description: "VIP-лаунж, проход без очереди (Fast Track), приветственные напитки",
+        description:
+          "VIP-лаунж, проход без очереди (Fast Track), приветственные напитки",
         adultAed: 553,
         childAed: 553,
         badge: "VIP без очереди",
@@ -146,7 +154,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "museum-of-the-future",
     title: "Музей Будущего (Museum of the Future)",
-    subtitle: "Путешествие в 2071 год внутри одного из самых красивых зданий планеты",
+    subtitle:
+      "Путешествие в 2071 год внутри одного из самых красивых зданий планеты",
+    emirate: "Дубай",
     category: "Музеи",
     location: "Sheikh Zayed Road, метро Emirates Towers",
     duration: "2–3 часа",
@@ -159,14 +169,16 @@ export const TICKETS: TicketItem[] = [
       {
         id: "motf-standard",
         name: "Стандартный входной билет",
-        description: "Доступ ко всем этажам экспозиции и смотровой террасе внутри тора",
+        description:
+          "Доступ ко всем этажам экспозиции и смотровой террасе внутри тора",
         adultAed: 159,
         childAed: 159,
       },
       {
         id: "motf-pioneer",
         name: "Pioneer Pass (Открытая дата + Fast Track)",
-        description: "Вход в любое время в выбранный день без очереди + кредит в магазин сувениров",
+        description:
+          "Вход в любое время в выбранный день без очереди + кредит в магазин сувениров",
         adultAed: 399,
         childAed: 399,
         badge: "Без привязки ко времени",
@@ -207,7 +219,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "ferrari-world",
     title: "Ferrari World Abu Dhabi",
-    subtitle: "Крупнейший крытый тематический парк и самые быстрые американские горки в мире",
+    subtitle:
+      "Крупнейший крытый тематический парк и самые быстрые американские горки в мире",
+    emirate: "Абу-Даби",
     category: "Тематические парки",
     location: "Остров Яс (Yas Island), Абу-Даби",
     duration: "Весь день",
@@ -227,7 +241,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "ferrari-quick-pass",
         name: "Билет + Quick Pass (Без очередей)",
-        description: "Входной билет + приоритетный проход на главные аттракционы",
+        description:
+          "Входной билет + приоритетный проход на главные аттракционы",
         adultAed: 520,
         childAed: 470,
         badge: "Quick Pass",
@@ -235,7 +250,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "yas-2parks",
         name: "Комбо 2 парка на острове Яс",
-        description: "Ferrari World + Warner Bros. World или Yas Waterworld (в течение 6 дней)",
+        description:
+          "Ferrari World + Warner Bros. World или Yas Waterworld (в течение 6 дней)",
         adultAed: 475,
         childAed: 425,
         badge: "Выгодно",
@@ -277,7 +293,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "img-worlds",
     title: "IMG Worlds of Adventure",
-    subtitle: "Огромный крытый парк развлечений в Дубае с зонами Marvel, Cartoon Network и динозаврами",
+    subtitle:
+      "Огромный крытый парк развлечений в Дубае с зонами Marvel, Cartoon Network и динозаврами",
+    emirate: "Дубай",
     category: "Тематические парки",
     location: "City of Arabia, Дубай",
     duration: "Весь день",
@@ -297,7 +315,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "img-fast-track",
         name: "Входной билет + Fast Track",
-        description: "Проход на популярные аттракционы через быструю очередь",
+        description:
+          "Проход на популярные аттракционы через быструю очередь",
         adultAed: 445,
         childAed: 445,
       },
@@ -331,7 +350,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "aquaventure-atlantis",
     title: "Аквапарк Atlantis Aquaventure",
-    subtitle: "Крупнейший аквапарк мира на острове Пальма Джумейра: 105+ горок и собственный пляж",
+    subtitle:
+      "Крупнейший аквапарк мира на острове Пальма Джумейра: 105+ горок и собственный пляж",
+    emirate: "Дубай",
     category: "Аквапарки",
     location: "Отель Atlantis The Palm, Palm Jumeirah",
     duration: "Весь день (09:30 – 18:00)",
@@ -344,14 +365,16 @@ export const TICKETS: TicketItem[] = [
       {
         id: "aquaventure-day",
         name: "Aquaventure Day Pass (Весь день)",
-        description: "Доступ ко всем 105+ водным горкам, ленивой реке и пляжу Atlantis",
+        description:
+          "Доступ ко всем 105+ водным горкам, ленивой реке и пляжу Atlantis",
         adultAed: 320,
         childAed: 270,
       },
       {
         id: "aquaventure-lost-chambers",
         name: "Super Pass (Аквапарк + Океанариум Lost Chambers)",
-        description: "Посещение аквапарка + подводный океанариум с 65 000 морских обитателей",
+        description:
+          "Посещение аквапарка + подводный океанариум с 65 000 морских обитателей",
         adultAed: 375,
         childAed: 325,
         badge: "Хит комбо",
@@ -393,7 +416,9 @@ export const TICKETS: TicketItem[] = [
   {
     slug: "desert-safari",
     title: "Пустынное сафари в Дубае + ужин",
-    subtitle: "Экстрим на джипах по красным дюнам, закат в пустыне, катание на верблюдах и шоу-программа",
+    subtitle:
+      "Экстрим на джипах по красным дюнам, закат в пустыне, катание на верблюдах и шоу-программа",
+    emirate: "Дубай",
     category: "Сафари и туры",
     location: "Забор прямо из вашего отеля в Дубае",
     duration: "6 часов (14:30 – 20:30)",
@@ -406,7 +431,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "safari-standard",
         name: "Групповое сафари (в группе до 6 чел. в джипе)",
-        description: "Трансфер из отеля и обратно, джипинг, сэндбординг, верблюд, ужин BBQ и шоу",
+        description:
+          "Трансфер из отеля и обратно, джипинг, сэндбординг, верблюд, ужин BBQ и шоу",
         adultAed: 145,
         childAed: 125,
         badge: "Выгодно",
@@ -414,7 +440,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "safari-vip",
         name: "VIP-столики в лагере (с официантом)",
-        description: "Всё включено + посадка в VIP-зоне с обслуживанием за столом без очереди на шведский стол",
+        description:
+          "Всё включено + посадка в VIP-зоне с обслуживанием за столом без очереди на шведский стол",
         adultAed: 210,
         childAed: 185,
         badge: "Комфорт",
@@ -422,7 +449,8 @@ export const TICKETS: TicketItem[] = [
       {
         id: "safari-private",
         name: "Индивидуальный джип (весь автомобиль ваш)",
-        description: "Личный внедорожник Land Cruiser до 6 человек — едете только своей компанией",
+        description:
+          "Личный внедорожник Land Cruiser до 6 человек — едете только своей компанией",
         adultAed: 850,
         childAed: 0,
       },
@@ -463,11 +491,41 @@ export const TICKETS: TicketItem[] = [
   },
 ];
 
+export const REVIEWS = [
+  {
+    id: 1,
+    name: "Алексей М.",
+    city: "Москва",
+    park: "Бурдж-Халифа + Музей Будущего",
+    rating: 5,
+    text: "Удобно, что не пришлось искать зарубежную карту. Оплатили по СБП, через 20 минут билеты с QR-кодами уже были в WhatsApp. Прошли по телефону без очередей.",
+  },
+  {
+    id: 2,
+    name: "Екатерина С.",
+    city: "Санкт-Петербург",
+    park: "Аквапарк Atlantis Aquaventure",
+    rating: 5,
+    text: "Брали комбо с океанариумом для семьи с двумя детьми. Менеджер сразу подсказал взять полотенца из отеля и приехать к 9:30 — сэкономили и время, и деньги!",
+  },
+  {
+    id: 3,
+    name: "Дмитрий и Ольга",
+    city: "Казань",
+    park: "Ferrari World + Сафари",
+    rating: 5,
+    text: "Отдельный плюс за помощь с бесплатным автобусом Yas Express до Абу-Даби — сами бы долго разбирались, откуда он уходит от Mall of the Emirates. Всё чётко.",
+  },
+];
+
 export function getTicketBySlug(slug: string): TicketItem | undefined {
   return TICKETS.find((t) => t.slug === slug);
 }
 
-export function getMinAdultPriceRub(ticket: TicketItem): number {
+export function getMinAdultPriceRub(
+  ticket: TicketItem,
+  rate: number = SITE_CONFIG.aedToRubRate
+): number {
   const minAed = Math.min(...ticket.tariffs.map((t) => t.adultAed));
-  return convertAedToRub(minAed);
+  return convertAedToRub(minAed, rate);
 }

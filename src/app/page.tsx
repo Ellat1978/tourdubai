@@ -1,112 +1,160 @@
-import Link from "next/link";
-import {
-  CreditCard,
-  Zap,
-  Headphones,
-  ShieldCheck,
-  ArrowDown,
-} from "lucide-react";
-import CatalogSection from "@/components/CatalogSection";
+import { MessageCircle, Send, Star, Quote } from "lucide-react";
+import { getLiveAedRate } from "@/lib/currency";
+import { REVIEWS, SITE_CONFIG } from "@/data/tickets";
+import HomeShowcase from "@/components/HomeShowcase";
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const rateInfo = await getLiveAedRate();
+
   return (
     <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-sky-950 to-slate-900 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-xs font-semibold text-sky-300">
-              ОАЭ • Сезон 2026
+      <HomeShowcase aedRate={rateInfo.effectiveRate} cbrRate={rateInfo.cbrRate} />
+
+      <section className="border-t border-slate-200 bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
+              Просто и без очередей
             </span>
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-tight">
-              Билеты в парки и экскурсии Дубая{" "}
-              <span className="text-sky-400">с оплатой в рублях</span>
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Официальные электронные билеты в Бурдж-Халифа, Музей Будущего,
-              Atlantis, Ferrari World и на сафари. Принимаем карты РФ и СБП,
-              поддержка в WhatsApp и Telegram.
+            <h2 className="mt-2 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+              Как купить билеты в 4 шага
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                step: "01",
+                title: "Выберите парк и дату",
+                desc: "Подберите подходящий тариф, дату визита и количество взрослых/детских билетов.",
+              },
+              {
+                step: "02",
+                title: "Оформите заявку",
+                desc: "Оставьте контакты для связи — ничего заранее вводить по карте на сайте не нужно.",
+              },
+              {
+                step: "03",
+                title: "Оплатите в рублях",
+                desc: "Менеджер пришлёт ссылку или реквизиты для оплаты российской картой или по СБП.",
+              },
+              {
+                step: "04",
+                title: "Покажите QR-код на входе",
+                desc: "Через 15–30 минут официальный PDF-билет придёт в WhatsApp, Telegram и на Email.",
+              },
+            ].map((item) => (
+              <div
+                key={item.step}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-6"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-sm font-extrabold text-white">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200 bg-slate-50 py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-sky-600">
+                Проверено путешественниками
+              </span>
+              <h2 className="mt-1.5 text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                Отзывы наших туристов
+              </h2>
+            </div>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-xs">
+              <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+              <span>4.9 из 5 на основе реальных заказов</span>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {REVIEWS.map((review) => (
+              <div
+                key={review.id}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex gap-0.5">
+                    {Array.from({ length: review.rating }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-4 w-4 fill-amber-400 text-amber-400"
+                      />
+                    ))}
+                  </div>
+                  <Quote className="h-5 w-5 text-slate-200" />
+                </div>
+
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">
+                  «{review.text}»
+                </p>
+
+                <div className="mt-5 border-t border-slate-100 pt-4">
+                  <div className="text-sm font-bold text-slate-900">
+                    {review.name}{" "}
+                    <span className="font-normal text-slate-400">
+                      • {review.city}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 text-xs font-medium text-sky-600">
+                    {review.park}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-sky-600 to-blue-700 p-8 text-white shadow-lg sm:p-10 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-extrabold sm:text-3xl">
+              Не знаете, какой тариф или время выбрать?
+            </h2>
+            <p className="mt-2 text-sm text-sky-100 sm:text-base">
+              Напишите нам в WhatsApp или Telegram — подскажем лучшее время для
+              заката в Бурдж-Халифа, поможем с шаттлом в Абу-Даби и организуем
+              трансфер от вашего отеля.
             </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#catalog"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-500/25 transition hover:bg-sky-400"
-              >
-                Выбрать билеты
-                <ArrowDown className="h-4 w-4" />
-              </a>
-              <Link
-                href="/tickets/burj-khalifa"
-                className="inline-flex items-center rounded-xl border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
-              >
-                Бурдж-Халифа от 5 050 ₽
-              </Link>
-            </div>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={SITE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-emerald-400"
+            >
+              <MessageCircle className="h-5 w-5" />
+              Написать в WhatsApp
+            </a>
+            <a
+              href={SITE_CONFIG.telegramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-bold text-slate-900 shadow-md transition hover:bg-slate-100"
+            >
+              <Send className="h-5 w-5 text-sky-600" />
+              Написать в Telegram
+            </a>
           </div>
         </div>
       </section>
-
-      <section id="benefits" className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-4 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
-              <CreditCard className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">
-                Оплата картами РФ и СБП
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Не нужна зарубежная карта или обмен валюты
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
-              <Zap className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">
-                Быстрая выдача билетов
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                QR-ваучеры приходят в WhatsApp и на Email за 15–30 мин
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-              <ShieldCheck className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">
-                100% официальные билеты
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Прямые партнёры парков развлечений в ОАЭ
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
-              <Headphones className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-slate-900">
-                Живая поддержка 7 дней
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Поможем выбрать время, шаттл и подскажем дорогу
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <CatalogSection />
 
       <section id="faq" className="border-t border-slate-200 bg-white py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

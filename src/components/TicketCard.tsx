@@ -3,8 +3,14 @@ import { MapPin, Star, Clock, ChevronRight } from "lucide-react";
 import { TicketItem, getMinAdultPriceRub, formatRub } from "@/data/tickets";
 import TicketImage from "./TicketImage";
 
-export default function TicketCard({ ticket }: { ticket: TicketItem }) {
-  const minPrice = getMinAdultPriceRub(ticket);
+export default function TicketCard({
+  ticket,
+  aedRate,
+}: {
+  ticket: TicketItem;
+  aedRate?: number;
+}) {
+  const minPrice = getMinAdultPriceRub(ticket, aedRate);
 
   return (
     <Link
@@ -20,6 +26,9 @@ export default function TicketCard({ ticket }: { ticket: TicketItem }) {
         />
 
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+          <span className="rounded-lg bg-slate-900/75 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+            {ticket.emirate}
+          </span>
           <span className="rounded-lg bg-white/95 px-2.5 py-1 text-[11px] font-bold text-slate-800 shadow-sm backdrop-blur-sm">
             {ticket.category}
           </span>
@@ -47,11 +56,11 @@ export default function TicketCard({ ticket }: { ticket: TicketItem }) {
 
         <div className="mt-4 mb-5 space-y-1.5 text-xs text-slate-500">
           <div className="flex items-center gap-1.5">
-            <MapPin className="h-3.5 w-3.5 text-sky-600 shrink-0" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-sky-600" />
             <span className="truncate">{ticket.location}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Clock className="h-3.5 w-3.5 text-sky-600 shrink-0" />
+            <Clock className="h-3.5 w-3.5 shrink-0 text-sky-600" />
             <span>{ticket.duration}</span>
           </div>
         </div>

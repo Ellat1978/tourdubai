@@ -12,8 +12,11 @@ import {
   Navigation,
 } from "lucide-react";
 import { getTicketBySlug, TICKETS, SITE_CONFIG } from "@/data/tickets";
+import { getLiveAedRate } from "@/lib/currency";
 import BookingWidget from "@/components/BookingWidget";
 import TicketImage from "@/components/TicketImage";
+
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   return TICKETS.map((t) => ({ slug: t.slug }));
@@ -46,6 +49,7 @@ export default async function TicketPage({
     notFound();
   }
 
+  const rateInfo = await getLiveAedRate();
   const now = new Date();
   const minDate = now.toISOString().split("T")[0];
   const defaultDate = new Date(now.getTime() + 86400000)
@@ -65,7 +69,9 @@ export default async function TicketPage({
         <span>/</span>
         <span>{ticket.category}</span>
         <span>/</span>
-        <span className="truncate text-slate-800 font-medium">{ticket.title}</span>
+        <span className="truncate font-medium text-slate-800">
+          {ticket.title}
+        </span>
       </div>
 
       <div className="mb-6">
@@ -78,7 +84,7 @@ export default async function TicketPage({
               {ticket.badge}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-sm font-semibold text-slate-700 ml-1">
+          <span className="ml-1 inline-flex items-center gap-1 text-sm font-semibold text-slate-700">
             <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
             {ticket.rating} ({ticket.reviewsCount} отзывов)
           </span>
@@ -185,7 +191,10 @@ export default async function TicketPage({
               </h2>
               <div className="mt-4 space-y-4">
                 {ticket.faq.map((item, idx) => (
-                  <div key={idx} className="border-b border-slate-100 pb-4 last:border-none last:pb-0">
+                  <div
+                    key={idx}
+                    className="border-b border-slate-100 pb-4 last:border-none last:pb-0"
+                  >
                     <h3 className="text-sm font-bold text-slate-900">
                       {item.q}
                     </h3>
@@ -203,6 +212,7 @@ export default async function TicketPage({
               ticket={ticket}
               minDate={minDate}
               defaultDate={defaultDate}
+              aedRate={rateInfo.effectiveRate}
             />
           </div>
         </div>
