@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Sparkles } from "lucide-react";
 
 interface TicketImageProps {
-  src: string;
+  src?: string;
   alt: string;
   gradientFallback: string;
   className?: string;
@@ -18,12 +18,12 @@ export default function TicketImage({
 }: TicketImageProps) {
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (!src || hasError) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br ${gradientFallback} p-6 text-center text-white ${className}`}
       >
-        <Sparkles className="mb-2 h-8 w-8 opacity-80" />
+        <Sparkles className="mb-2 h-8 w-8 opacity-85" />
         <span className="text-sm font-semibold tracking-wide opacity-95">
           {alt}
         </span>

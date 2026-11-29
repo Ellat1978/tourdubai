@@ -1,15 +1,25 @@
 import { NextResponse } from "next/server";
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const {
       ticketTitle,
       tariffName,
+      regionName,
       date,
       adults,
       children,
+      units,
       totalRub,
+      totalUsd,
       customerName,
       customerPhone,
       customerEmail,
@@ -24,23 +34,32 @@ export async function POST(req: Request) {
     }
 
     const orderId = Math.floor(10000 + Math.random() * 90000).toString();
-
     const botToken = process.env.TELEGRAM_BOT_TOKEN;
     const chatId = process.env.TELEGRAM_CHAT_ID;
 
+    const qtyLine =
+      typeof units === "number" && units > 0
+        ? `<b>Количество:</b> ${units} (машина / ед.)`
+        : `<b>Билеты:</b> Взрослые: ${Number(adults) || 0}, Дети: ${Number(children) || 0}`;
+
+    const priceLine = `<b>Сумма:</b> ${new Intl.NumberFormat("ru-RU").format(
+      Number(totalRub) || 0
+    )} ₽${totalUsd ? ` ($${Number(totalUsd)})` : ""}`;
+
     const messageText = [
-      `🎟 <b>Новый заказ #${orderId} (TourDubai.ru)</b>`,
+      `🎟 <b>Новый заказ #${orderId} (TourDubai.ru / Shantours)</b>`,
       ``,
-      `<b>Парк:</b> ${ticketTitle}`,
-      `<b>Тариф:</b> ${tariffName}`,
-      `<b>Дата:</b> ${date}`,
-      `<b>Билеты:</b> Взрослые: ${adults}, Дети: ${children}`,
-      `<b>Сумма:</b> ${new Intl.NumberFormat("ru-RU").format(totalRub)} ₽`,
+      regionName ? `<b>Выезд:</b> ${escapeHtml(regionName)}` : "",
+      `<b>Услуга / Парк:</b> ${escapeHtml(ticketTitle)}`,
+      `<b>Тариф:</b> ${escapeHtml(tariffName)}`,
+      `<b>Дата:</b> ${escapeHtml(date)}`,
+      qtyLine,
+      priceLine,
       ``,
-      `👤 <b>Клиент:</b> ${customerName}`,
-      `📞 <b>Телефон/Мессенджер:</b> ${customerPhone}`,
-      `📧 <b>Email:</b> ${customerEmail}`,
-      comment ? `💬 <b>Комментарий:</b> ${comment}` : "",
+      `👤 <b>Клиент:</b> ${escapeHtml(customerName)}`,
+      `📞 <b>Телефон/WhatsApp:</b> ${escapeHtml(customerPhone)}`,
+      `📧 <b>Email:</b> ${escapeHtml(customerEmail)}`,
+      comment ? `💬 <b>Комментарий:</b> ${escapeHtml(comment)}` : "",
     ]
       .filter(Boolean)
       .join("\n");

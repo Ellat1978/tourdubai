@@ -5,12 +5,12 @@ import TicketImage from "./TicketImage";
 
 export default function TicketCard({
   ticket,
-  aedRate,
+  usdRate,
 }: {
   ticket: TicketItem;
-  aedRate?: number;
+  usdRate?: number;
 }) {
-  const minPrice = getMinAdultPriceRub(ticket, aedRate);
+  const minPrice = getMinAdultPriceRub(ticket, usdRate);
 
   return (
     <Link
@@ -68,7 +68,7 @@ export default function TicketCard({
         <div className="mt-auto flex items-end justify-between border-t border-slate-100 pt-4">
           <div>
             <span className="block text-[11px] font-medium text-slate-400">
-              Взрослый билет от
+              Цена от
             </span>
             <span className="text-xl font-extrabold text-slate-900">
               {formatRub(minPrice)}
