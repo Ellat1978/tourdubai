@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { MapPin, Clock, Car, FileDown, Calendar, Info } from "lucide-react";
 import {
   EXCURSION_REGIONS,
@@ -12,10 +12,23 @@ import {
 import { convertUsdToRub, formatRub } from "@/data/tickets";
 import ExcursionOrderModal from "./ExcursionOrderModal";
 
-export default function ExcursionsSection({ usdRate }: { usdRate: number }) {
-  const [regionId, setRegionId] = useState<DepartureRegionId>("dubai");
+interface ExcursionsSectionProps {
+  usdRate: number;
+  regionId: DepartureRegionId;
+  onRegionChange: (id: DepartureRegionId) => void;
+}
+
+export default function ExcursionsSection({
+  usdRate,
+  regionId,
+  onRegionChange,
+}: ExcursionsSectionProps) {
   const [category, setCategory] = useState<ExcursionCategory>("Все");
   const [modalData, setModalData] = useState<{ title: string; tariffs: ExcursionTariff[] } | null>(null);
+
+  useEffect(() => {
+    setCategory("Все");
+  }, [regionId]);
 
   const region = EXCURSION_REGIONS.find((r) => r.id === regionId) || EXCURSION_REGIONS[0];
 
@@ -40,7 +53,7 @@ export default function ExcursionsSection({ usdRate }: { usdRate: number }) {
 
         <div className="mt-6 flex flex-wrap gap-2">
           {EXCURSION_REGIONS.map((r) => (
-            <button key={r.id} type="button" onClick={() => { setRegionId(r.id); setCategory("Все"); }}
+            <button key={r.id} type="button" onClick={() => onRegionChange(r.id)}
               className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-bold transition ${regionId === r.id ? "bg-slate-900 text-white shadow-md" : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"}`}>
               <MapPin className="h-4 w-4" />{r.shortName}
             </button>

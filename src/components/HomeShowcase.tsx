@@ -6,6 +6,7 @@ import {
   Search, CreditCard, Zap, ShieldCheck, Headphones, ArrowRight, MapPin, Star, Compass, FileDown,
 } from "lucide-react";
 import { Category, Emirate, TICKETS, formatRub, getMinAdultPriceRub } from "@/data/tickets";
+import { DepartureRegionId } from "@/data/excursions";
 import CatalogSection from "./CatalogSection";
 import ExcursionsSection from "./ExcursionsSection";
 import PdfCatalogsSection from "./PdfCatalogsSection";
@@ -28,6 +29,7 @@ export default function HomeShowcase({ usdRate, cbrRate }: HomeShowcaseProps) {
   const [selectedEmirate, setSelectedEmirate] = useState<Emirate>("Все");
   const [selectedCategory, setSelectedCategory] = useState<Category>("Все");
   const [searchQuery, setSearchQuery] = useState("");
+  const [regionId, setRegionId] = useState<DepartureRegionId>("dubai");
 
   const burjTicket = TICKETS.find((t) => t.slug === "burj-khalifa") || TICKETS[0];
   const burjMinPrice = getMinAdultPriceRub(burjTicket, usdRate);
@@ -36,6 +38,11 @@ export default function HomeShowcase({ usdRate, cbrRate }: HomeShowcaseProps) {
 
   function scrollToId(id: string) {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function handleOpenRegion(id: DepartureRegionId) {
+    setRegionId(id);
+    scrollToId("excursions");
   }
 
   return (
@@ -81,9 +88,9 @@ export default function HomeShowcase({ usdRate, cbrRate }: HomeShowcaseProps) {
                   {tag.label}
                 </button>
               ))}
-              <button type="button" onClick={() => scrollToId("excursions")}
+              <button type="button" onClick={() => handleOpenRegion("fujairah")}
                 className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white transition hover:bg-amber-400">
-                <Compass className="h-3.5 w-3.5" /> Экскурсии из отелей
+                <Compass className="h-3.5 w-3.5" /> Туры из Фуджейры
               </button>
               <button type="button" onClick={() => scrollToId("pdf-catalogs")}
                 className="inline-flex items-center gap-1 rounded-full border border-sky-300/40 bg-sky-500/20 px-3 py-1 text-xs font-bold text-sky-100 transition hover:bg-sky-500/35">
@@ -143,11 +150,32 @@ export default function HomeShowcase({ usdRate, cbrRate }: HomeShowcaseProps) {
             </div>
           </button>
         </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {[
+            { id: "fujairah" as DepartureRegionId, title: "Экскурсии из Фуджейры", sub: "Обзорные, Оман, дайвинг, сафари и расписание сборов" },
+            { id: "rak" as DepartureRegionId, title: "Из Рас-Аль-Хаймы и УАК", sub: "Дубай, Абу-Даби, Оман, воздушный шар, сафари" },
+            { id: "dubai" as DepartureRegionId, title: "Из Дубая, Шарджи и Аджмана", sub: "Все туры с трансфером, круизы, сафари и яхты" },
+          ].map((card) => (
+            <button key={card.id} type="button" onClick={() => handleOpenRegion(card.id)}
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-xs transition hover:border-sky-300 hover:shadow-md">
+              <div>
+                <div className="flex items-center gap-1.5 text-sm font-extrabold text-slate-900 group-hover:text-sky-700">
+                  <MapPin className="h-4 w-4 shrink-0 text-amber-500" />
+                  <span>{card.title}</span>
+                </div>
+                <p className="mt-1 text-xs text-slate-500">{card.sub}</p>
+              </div>
+              <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-sky-600" />
+            </button>
+          ))}
+        </div>
       </section>
 
       <CatalogSection usdRate={usdRate} selectedEmirate={selectedEmirate} onSelectEmirate={setSelectedEmirate}
-        selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery} />
-      <ExcursionsSection usdRate={usdRate} />
+        selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} searchQuery={searchQuery} onSearchChange={setSearchQuery}
+        onOpenRegionExcursions={handleOpenRegion} />
+      <ExcursionsSection usdRate={usdRate} regionId={regionId} onRegionChange={setRegionId} />
       <PdfCatalogsSection />
     </>
   );

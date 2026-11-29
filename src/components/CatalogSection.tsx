@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
-import { Search, Sparkles, Building2, Landmark, Ticket, Waves, Compass, MapPin, Star, Plane } from "lucide-react";
+import { Search, Sparkles, Building2, Landmark, Ticket, Waves, Compass, MapPin, Star, Plane, ArrowRight } from "lucide-react";
 import { CATEGORIES, Category, Emirate, TICKETS } from "@/data/tickets";
+import { DepartureRegionId } from "@/data/excursions";
 import TicketCard from "./TicketCard";
 
 interface CatalogSectionProps {
@@ -13,12 +14,20 @@ interface CatalogSectionProps {
   onSelectCategory: (category: Category) => void;
   searchQuery: string;
   onSearchChange: (q: string) => void;
+  onOpenRegionExcursions: (regionId: DepartureRegionId) => void;
 }
 
 const EMIRATES: { label: string; value: Emirate }[] = [
   { label: "Все эмираты", value: "Все" },
   { label: "Дубай", value: "Дубай" },
   { label: "Абу-Даби", value: "Абу-Даби" },
+];
+
+const DEPARTURE_LINKS: { label: string; regionId: DepartureRegionId }[] = [
+  { label: "Фуджейра", regionId: "fujairah" },
+  { label: "Рас-Аль-Хайма / УАК", regionId: "rak" },
+  { label: "Дубай, Шарджа, Аджман", regionId: "dubai" },
+  { label: "Абу-Даби", regionId: "abu-dhabi" },
 ];
 
 function getCategoryIcon(category: Category) {
@@ -35,7 +44,7 @@ function getCategoryIcon(category: Category) {
 }
 
 export default function CatalogSection({
-  usdRate, selectedEmirate, onSelectEmirate, selectedCategory, onSelectCategory, searchQuery, onSearchChange,
+  usdRate, selectedEmirate, onSelectEmirate, selectedCategory, onSelectCategory, searchQuery, onSearchChange, onOpenRegionExcursions,
 }: CatalogSectionProps) {
   const filteredTickets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -73,7 +82,19 @@ export default function CatalogSection({
         </div>
       </div>
 
-      <div className="mt-6 flex gap-2 overflow-x-auto pb-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2.5">
+        <span className="text-xs font-bold text-amber-900">Туры с трансфером из отелей:</span>
+        {DEPARTURE_LINKS.map((item) => (
+          <button key={item.label} type="button" onClick={() => onOpenRegionExcursions(item.regionId)}
+            className="inline-flex items-center gap-1 rounded-lg border border-amber-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 shadow-2xs transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700">
+            <MapPin className="h-3 w-3 text-amber-600" />
+            <span>{item.label}</span>
+            <ArrowRight className="h-3 w-3 text-slate-400" />
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
         {CATEGORIES.map((category) => (
           <button key={category} type="button" onClick={() => onSelectCategory(category)}
             className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${selectedCategory === category ? "bg-sky-600 text-white shadow-md shadow-sky-600/20" : "border border-slate-200 bg-white text-slate-600 hover:border-sky-300 hover:text-sky-700"}`}>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SITE_CONFIG } from "@/data/site";
 
 function escapeHtml(value: unknown): string {
   return String(value ?? "")
@@ -34,27 +35,22 @@ export async function POST(req: Request) {
     }
 
     const orderId = Math.floor(10000 + Math.random() * 90000).toString();
-    const botToken = process.env.TELEGRAM_BOT_TOKEN;
-    const chatId = process.env.TELEGRAM_CHAT_ID;
-
-    const qtyLine =
+    const formattedRub = new Intl.NumberFormat("ru-RU").format(Number(totalRub) || 0);
+    const qtyText =
       typeof units === "number" && units > 0
-        ? `<b>Количество:</b> ${units} (машина / ед.)`
-        : `<b>Билеты:</b> Взрослые: ${Number(adults) || 0}, Дети: ${Number(children) || 0}`;
+        ? `${units} (машина / ед.)`
+        : `Взрослые: ${Number(adults) || 0}, Дети: ${Number(children) || 0}`;
+    const priceText = `${formattedRub} ₽${totalUsd ? ` ($${Number(totalUsd)})` : ""}`;
 
-    const priceLine = `<b>Сумма:</b> ${new Intl.NumberFormat("ru-RU").format(
-      Number(totalRub) || 0
-    )} ₽${totalUsd ? ` ($${Number(totalUsd)})` : ""}`;
-
-    const messageText = [
+    const tgText = [
       `🎟 <b>Новый заказ #${orderId} (TourDubai.ru / Shantours)</b>`,
       ``,
       regionName ? `<b>Выезд:</b> ${escapeHtml(regionName)}` : "",
       `<b>Услуга / Парк:</b> ${escapeHtml(ticketTitle)}`,
       `<b>Тариф:</b> ${escapeHtml(tariffName)}`,
       `<b>Дата:</b> ${escapeHtml(date)}`,
-      qtyLine,
-      priceLine,
+      `<b>Количество:</b> ${qtyText}`,
+      `<b>Сумма:</b> ${priceText}`,
       ``,
       `👤 <b>Клиент:</b> ${escapeHtml(customerName)}`,
       `📞 <b>Телефон/WhatsApp:</b> ${escapeHtml(customerPhone)}`,
@@ -64,26 +60,70 @@ export async function POST(req: Request) {
       .filter(Boolean)
       .join("\n");
 
+    const emailHtml = `
+      <div style="font-family:Arial,sans-serif;max-width:600px;line-height:1.5;color:#0f172a">
+        <h2 style="margin:0 0 12px">🎟 Новый заказ #${orderId} — TourDubai.ru</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          ${regionName ? `<tr><td style="padding:6px 0;color:#64748b">Выезд:</td><td><strong>${escapeHtml(regionName)}</strong></td></tr>` : ""}
+          <tr><td style="padding:6px 0;color:#64748b">Услуга / Парк:</td><td><strong>${escapeHtml(ticketTitle)}</strong></td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Тариф:</td><td>${escapeHtml(tariffName)}</td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Дата:</td><td>${escapeHtml(date)}</td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Количество:</td><td>${qtyText}</td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Сумма:</td><td><strong>${priceText}</strong></td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Клиент:</td><td>${escapeHtml(customerName)}</td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Телефон / WhatsApp:</td><td>${escapeHtml(customerPhone)}</td></tr>
+          <tr><td style="padding:6px 0;color:#64748b">Email клиента:</td><td>${escapeHtml(customerEmail)}</td></tr>
+          ${comment ? `<tr><td style="padding:6px 0;color:#64748b">Комментарий / Отель:</td><td>${escapeHtml(comment)}</td></tr>` : ""}
+        </table>
+      </div>
+    `;
+
+    const botToken = process.env.TELEGRAM_BOT_TOKEN;
+    const chatId = process.env.TELEGRAM_CHAT_ID;
+    const resendKey = process.env.RESEND_API_KEY;
+    const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || SITE_CONFIG.email;
+    const fromEmail = process.env.RESEND_FROM_EMAIL || "TourDubai.ru <onboarding@resend.dev>";
+
+    const tasks: Promise<void>[] = [];
+
     if (botToken && chatId) {
-      const tgRes = await fetch(
-        `https://api.telegram.org/bot${botToken}/sendMessage`,
-        {
+      tasks.push(
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text: messageText,
-            parse_mode: "HTML",
-          }),
-        }
+          body: JSON.stringify({ chat_id: chatId, text: tgText, parse_mode: "HTML" }),
+        }).then(async (res) => {
+          if (!res.ok) console.error("Telegram API error:", await res.text());
+        })
       );
+    }
 
-      if (!tgRes.ok) {
-        console.error("Telegram API error:", await tgRes.text());
-      }
-    } else {
+    if (resendKey) {
+      tasks.push(
+        fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: [notifyEmail],
+            reply_to: String(customerEmail).trim(),
+            subject: `Заказ #${orderId}: ${String(ticketTitle)} (${priceText})`,
+            html: emailHtml,
+          }),
+        }).then(async (res) => {
+          if (!res.ok) console.error("Resend API error:", await res.text());
+        })
+      );
+    }
+
+    if (tasks.length === 0) {
       console.log("=== НОВЫЙ ЗАКАЗ (ДЕМО-РЕЖИМ) ===");
-      console.log(messageText);
+      console.log(tgText);
+    } else {
+      await Promise.allSettled(tasks);
     }
 
     return NextResponse.json({ ok: true, orderId });
