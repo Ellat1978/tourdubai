@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Ticket, MessageCircle, Send, Phone, Clock, ExternalLink } from "lucide-react";
+import { Ticket, MessageCircle, Send, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { SITE_CONFIG } from "@/data/tickets";
 
 export default function Footer() {
@@ -41,6 +41,10 @@ export default function Footer() {
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-sky-400" />
                 <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{SITE_CONFIG.phoneDisplay}</a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-sky-400" />
+                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">{SITE_CONFIG.email}</a>
               </li>
               <li className="flex flex-wrap items-center gap-2 pt-1">
                 <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700">

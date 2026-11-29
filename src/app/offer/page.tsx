@@ -47,7 +47,8 @@ export default function OfferPage() {
             {SITE_CONFIG.legalEntity} • ИНН {SITE_CONFIG.inn}<br />
             Поддержка: {SITE_CONFIG.workHours} • WhatsApp / Тел.:{" "}
             <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.phoneDisplay}</a> • Telegram:{" "}
-            <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.telegramHandle}</a>
+            <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.telegramHandle}</a> • Email:{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.email}</a>
           </p>
         </section>
       </div>

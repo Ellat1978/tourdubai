@@ -11,7 +11,7 @@ export const SITE_CONFIG = {
   instagramHandle: "@shantours",
   vkUrl: "https://m.vk.ru/shantours_group",
   phoneDisplay: "+971 52 853 7681",
-  email: "info@tourdubai.ru",
+  email: "tourdubaisales@gmail.com",
   legalEntity: "ИП Байсунгурова Райса Анварпашаевна",
   inn: "053412005380",
   workHours: "Ежедневно 09:00 – 22:00 (по Дубаю)",

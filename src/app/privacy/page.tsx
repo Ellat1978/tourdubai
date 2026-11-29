@@ -45,7 +45,8 @@ export default function PrivacyPage() {
           <p className="mt-2">
             {SITE_CONFIG.legalEntity} • ИНН {SITE_CONFIG.inn} • WhatsApp:{" "}
             <a href={SITE_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.phoneDisplay}</a> • Telegram:{" "}
-            <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.telegramHandle}</a>
+            <a href={SITE_CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.telegramHandle}</a> • Email:{" "}
+            <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-sky-600 hover:underline">{SITE_CONFIG.email}</a>
           </p>
         </section>
       </div>
