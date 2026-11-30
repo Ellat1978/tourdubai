@@ -128,6 +128,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "10:00–18:00",
     rating: 4.8,
     reviewsCount: 162,
+    image: "/images/the-green-planet.jpg",
     gradientFallback: "from-emerald-500 via-teal-600 to-green-900",
     tariffs: [{ id: "gp-std", name: "Стандартный", description: "Все 4 уровня тропического биокупола", adultUsd: 42, childUsd: 37 }],
     description: ["Более 3 000 видов тропических растений и экзотических животных."],
@@ -145,6 +146,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "11:00, 14:00, 18:00 (кроме вт)",
     rating: 4.7,
     reviewsCount: 185,
+    image: "/images/dubai-dolphinarium.jpg",
     gradientFallback: "from-sky-500 via-blue-600 to-indigo-900",
     tariffs: [
       { id: "dd-std", name: "Стандартный", description: "Стандартные места в зале", adultUsd: 22, childUsd: 11 },
@@ -165,6 +167,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "09:15–18:00",
     rating: 4.9,
     reviewsCount: 158,
+    image: "/images/dolphin-bay-atlantis.jpg",
     gradientFallback: "from-cyan-500 via-teal-600 to-blue-900",
     tariffs: [
       { id: "db-mg-1", name: "Meet & Greet (01.10–16.10)", description: "Знакомство с берега", adultUsd: 158, childUsd: 137 },
@@ -192,6 +195,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "09:00–18:00",
     rating: 4.8,
     reviewsCount: 125,
+    image: "/images/dubai-butterfly-garden.jpg",
     gradientFallback: "from-sky-500 via-indigo-500 to-purple-800",
     tariffs: [{ id: "bg-std", name: "Стандартный", description: "Вход во все купола с бабочками", adultUsd: 20, childUsd: 20 }],
     description: ["Тропический сад бабочек рядом с Miracle Garden."],
@@ -210,6 +214,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     rating: 4.9,
     reviewsCount: 244,
     badge: "Топ-шоу",
+    image: "/images/la-perle.jpg",
     gradientFallback: "from-blue-800 via-indigo-900 to-slate-950",
     tariffs: [
       { id: "lp-sb", name: "Silver B", description: "Пик 20.12–10.01: +$14/+$11", adultUsd: 74, childUsd: 59 },
@@ -257,6 +262,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "18:30 · 20:00 · 21:30",
     rating: 4.9,
     reviewsCount: 108,
+    image: "/images/dinner-in-the-sky.jpg",
     gradientFallback: "from-slate-700 via-sky-800 to-slate-950",
     tariffs: [{ id: "dits-std", name: "Стандартный", description: "Ужин из 3 блюд на высоте 50 м", adultUsd: 216, childUsd: 0 }],
     description: ["Незабываемый ужин в облаках с панорамным видом на Пальму и Марину."],
@@ -275,6 +281,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     rating: 5.0,
     reviewsCount: 142,
     badge: "VIP",
+    image: "/images/helicopter-palm-jumeirah.jpg",
     gradientFallback: "from-sky-700 via-blue-800 to-slate-950",
     tariffs: [
       { id: "hp-12g", name: "12 мин — группа (1 место)", description: "Пальма и Бурдж Аль Араб", adultUsd: 196, childUsd: 196 },
@@ -302,6 +309,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "12–30 мин",
     rating: 4.9,
     reviewsCount: 96,
+    image: "/images/helicopter-dubai-city.jpg",
     gradientFallback: "from-indigo-600 via-blue-700 to-slate-900",
     tariffs: [
       { id: "hdc-12g", name: "12 мин — группа", description: "1 место", adultUsd: 195, childUsd: 195 },
@@ -328,6 +336,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "30 / 60 мин",
     rating: 4.9,
     reviewsCount: 152,
+    image: "/images/water-activities-dubai.jpg",
     gradientFallback: "from-cyan-500 via-sky-600 to-blue-800",
     tariffs: [
       { id: "wa-js30", name: "Гидроцикл · 30 мин (до 2 чел.)", description: "За рулём от 16 лет, пассажир от 6 лет", adultUsd: 75, childUsd: 0, pricingType: "per_unit", unitLabel: "единица" },
@@ -353,6 +362,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "07:00–11:00 (кроме вт и ср)",
     rating: 5.0,
     reviewsCount: 189,
+    image: "/images/skydive-dubai.jpg",
     gradientFallback: "from-sky-500 via-blue-700 to-slate-900",
     tariffs: [{ id: "sd-std", name: "Тандем-прыжок (18+)", description: "Прыжок над Пальмой + фото/видео", adultUsd: 753, childUsd: 0 }],
     description: ["Прыжок в тандеме с высоты 4 000 метров над Palm Jumeirah."],
@@ -370,6 +380,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "10:00–23:00",
     rating: 4.8,
     reviewsCount: 274,
+    image: "/images/ski-dubai.jpg",
     gradientFallback: "from-cyan-400 via-sky-500 to-blue-800",
     tariffs: [
       { id: "ski-sp", name: "Снежный парк", description: "Все снежные развлечения и тёплая экипировка", adultUsd: 68, childUsd: 68 },
@@ -390,6 +401,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "09:00–18:00",
     rating: 4.9,
     reviewsCount: 115,
+    image: "/images/deep-dive-dubai.jpg",
     gradientFallback: "from-blue-700 via-indigo-800 to-slate-950",
     tariffs: [
       { id: "ddd-sn", name: "Снорклинг (от 6 лет)", description: "Плавание с маской на поверхности", adultUsd: 110, childUsd: 110 },
@@ -412,6 +424,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     rating: 4.9,
     reviewsCount: 168,
     badge: "Трансфер включён",
+    image: "/images/hot-air-balloon-dubai.jpg",
     gradientFallback: "from-orange-500 via-amber-600 to-stone-900",
     tariffs: [{ id: "hab-std", name: "За человека (с групповым трансфером)", description: "Закуски, полёт 60 мин, завтрак, верблюд, стрельба из лука, сертификат", adultUsd: 275, childUsd: 275 }],
     description: ["Индивидуальный трансфер доступен за +$200 (до 6 чел.)."],
