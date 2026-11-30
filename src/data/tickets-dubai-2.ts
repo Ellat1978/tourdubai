@@ -83,6 +83,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "09:00–21:00",
     rating: 4.8,
     reviewsCount: 310,
+    image: "/images/miracle-garden.jpg",
     gradientFallback: "from-pink-500 via-rose-500 to-emerald-700",
     tariffs: [{ id: "mg-std", name: "Входной билет", description: "Посещение парка цветов", adultUsd: 28, childUsd: 25 }],
     description: ["Крупнейший природный цветочный парк в мире."],
@@ -227,6 +228,7 @@ export const DUBAI_TICKETS_2: TicketItem[] = [
     duration: "19:30–22:30",
     rating: 4.9,
     reviewsCount: 215,
+    image: "/images/dubai-marina-yacht.jpg",
     gradientFallback: "from-amber-500 via-orange-600 to-slate-900",
     tariffs: [
       { id: "lot-std", name: "Стандартный", description: "Ужин-буфет и шоу", adultUsd: 82, childUsd: 69 },

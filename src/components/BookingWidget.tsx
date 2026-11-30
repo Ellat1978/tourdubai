@@ -31,13 +31,14 @@ export default function BookingWidget({ ticket, minDate, defaultDate, usdRate }:
 
   const selectedTariff = ticket.tariffs.find((t) => t.id === selectedTariffId) || ticket.tariffs[0];
   const isUnit = selectedTariff.pricingType === "per_unit";
+  const effectiveChildren = selectedTariff.childUsd > 0 ? children : 0;
   const adultPriceRub = convertUsdToRub(selectedTariff.adultUsd, usdRate);
   const childPriceRub = selectedTariff.childUsd > 0 ? convertUsdToRub(selectedTariff.childUsd, usdRate) : 0;
 
   const totalUsd = isUnit
     ? units * selectedTariff.adultUsd
-    : adults * selectedTariff.adultUsd + children * selectedTariff.childUsd;
-  const totalRub = isUnit ? units * adultPriceRub : adults * adultPriceRub + children * childPriceRub;
+    : adults * selectedTariff.adultUsd + effectiveChildren * selectedTariff.childUsd;
+  const totalRub = isUnit ? units * adultPriceRub : adults * adultPriceRub + effectiveChildren * childPriceRub;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -56,7 +57,7 @@ export default function BookingWidget({ ticket, minDate, defaultDate, usdRate }:
           tariffName: selectedTariff.name,
           date,
           adults: isUnit ? 0 : adults,
-          children: isUnit ? 0 : children,
+          children: isUnit ? 0 : effectiveChildren,
           units: isUnit ? units : undefined,
           totalRub,
           totalUsd,

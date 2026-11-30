@@ -84,7 +84,7 @@ export async function POST(req: Request) {
     const notifyEmail = process.env.ORDER_NOTIFY_EMAIL || SITE_CONFIG.email;
     const fromEmail = process.env.RESEND_FROM_EMAIL || "TourDubai.ru <onboarding@resend.dev>";
 
-    const tasks: Promise<void>[] = [];
+    const tasks: Promise<boolean>[] = [];
 
     if (botToken && chatId) {
       tasks.push(
@@ -93,7 +93,11 @@ export async function POST(req: Request) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chat_id: chatId, text: tgText, parse_mode: "HTML" }),
         }).then(async (res) => {
-          if (!res.ok) console.error("Telegram API error:", await res.text());
+          if (!res.ok) {
+            console.error("Telegram API error:", await res.text());
+            return false;
+          }
+          return true;
         })
       );
     }
@@ -114,7 +118,11 @@ export async function POST(req: Request) {
             html: emailHtml,
           }),
         }).then(async (res) => {
-          if (!res.ok) console.error("Resend API error:", await res.text());
+          if (!res.ok) {
+            console.error("Resend API error:", await res.text());
+            return false;
+          }
+          return true;
         })
       );
     }
@@ -123,7 +131,21 @@ export async function POST(req: Request) {
       console.log("=== НОВЫЙ ЗАКАЗ (ДЕМО-РЕЖИМ) ===");
       console.log(tgText);
     } else {
-      await Promise.allSettled(tasks);
+      const results = await Promise.allSettled(tasks);
+      const anyDelivered = results.some(
+        (r) => r.status === "fulfilled" && r.value === true
+      );
+      if (!anyDelivered) {
+        console.error("All order notification channels failed:", results);
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              "Не удалось отправить заявку. Пожалуйста, напишите нам в WhatsApp или Telegram.",
+          },
+          { status: 502 }
+        );
+      }
     }
 
     return NextResponse.json({ ok: true, orderId });

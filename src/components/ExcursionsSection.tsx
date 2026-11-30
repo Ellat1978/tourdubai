@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { MapPin, Clock, Car, FileDown, Calendar, Info } from "lucide-react";
 import {
   EXCURSION_REGIONS,
@@ -23,12 +23,18 @@ export default function ExcursionsSection({
   regionId,
   onRegionChange,
 }: ExcursionsSectionProps) {
-  const [category, setCategory] = useState<ExcursionCategory>("Все");
+  const [categoryState, setCategoryState] = useState<{
+    regionId: DepartureRegionId;
+    category: ExcursionCategory;
+  }>({ regionId, category: "Все" });
   const [modalData, setModalData] = useState<{ title: string; tariffs: ExcursionTariff[] } | null>(null);
 
-  useEffect(() => {
-    setCategory("Все");
-  }, [regionId]);
+  const category: ExcursionCategory =
+    categoryState.regionId === regionId ? categoryState.category : "Все";
+
+  function handleSelectCategory(nextCategory: ExcursionCategory) {
+    setCategoryState({ regionId, category: nextCategory });
+  }
 
   const region = EXCURSION_REGIONS.find((r) => r.id === regionId) || EXCURSION_REGIONS[0];
 
@@ -67,7 +73,7 @@ export default function ExcursionsSection({
 
         <div className="mt-5 flex gap-2 overflow-x-auto pb-2">
           {EXCURSION_CATEGORIES.map((cat) => (
-            <button key={cat} type="button" onClick={() => setCategory(cat)}
+            <button key={cat} type="button" onClick={() => handleSelectCategory(cat)}
               className={`shrink-0 rounded-xl px-3.5 py-2 text-xs font-bold transition sm:text-sm ${category === cat ? "bg-sky-600 text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-sky-300"}`}>
               {cat}
             </button>
@@ -161,14 +167,17 @@ export default function ExcursionsSection({
         </div>
       </div>
 
-      <ExcursionOrderModal
-        isOpen={Boolean(modalData)}
-        onClose={() => setModalData(null)}
-        regionName={region.shortName}
-        title={modalData?.title || ""}
-        tariffs={modalData?.tariffs || []}
-        usdRate={usdRate}
-      />
+      {modalData && (
+        <ExcursionOrderModal
+          key={`${region.id}-${modalData.title}`}
+          isOpen
+          onClose={() => setModalData(null)}
+          regionName={region.shortName}
+          title={modalData.title}
+          tariffs={modalData.tariffs}
+          usdRate={usdRate}
+        />
+      )}
     </section>
   );
 }

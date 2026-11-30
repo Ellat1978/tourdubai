@@ -241,6 +241,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "16:00–00:00",
     rating: 4.8,
     reviewsCount: 276,
+    image: "/images/global-village.jpg",
     gradientFallback: "from-fuchsia-600 via-purple-700 to-slate-900",
     tariffs: [{ id: "gv-std", name: "Стандартный", description: "Вечернее посещение парка", adultUsd: 9, childUsd: 9 }],
     description: ["Главная вечерняя ярмарка и шоу-пространство Дубая."],

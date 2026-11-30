@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { Search, Sparkles, Building2, Landmark, Ticket, Waves, Compass, MapPin, Star, Plane, ArrowRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Search, Sparkles, Building2, Landmark, Ticket, Waves, Compass, MapPin, Star, Plane, ArrowRight, ChevronDown } from "lucide-react";
 import { CATEGORIES, Category, Emirate, TICKETS } from "@/data/tickets";
 import { DepartureRegionId } from "@/data/excursions";
 import TicketCard from "./TicketCard";
@@ -43,9 +43,19 @@ function getCategoryIcon(category: Category) {
   }
 }
 
+const PAGE_SIZE = 12;
+
 export default function CatalogSection({
   usdRate, selectedEmirate, onSelectEmirate, selectedCategory, onSelectCategory, searchQuery, onSearchChange, onOpenRegionExcursions,
 }: CatalogSectionProps) {
+  const filterKey = `${selectedEmirate}|${selectedCategory}|${searchQuery.trim().toLowerCase()}`;
+  const [visibleState, setVisibleState] = useState<{ key: string; count: number }>({
+    key: filterKey,
+    count: PAGE_SIZE,
+  });
+
+  const visibleCount = visibleState.key === filterKey ? visibleState.count : PAGE_SIZE;
+
   const filteredTickets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return TICKETS.filter((ticket) => {
@@ -55,6 +65,9 @@ export default function CatalogSection({
       return okEm && okCat && okSearch;
     });
   }, [selectedEmirate, selectedCategory, searchQuery]);
+
+  const visibleTickets = filteredTickets.slice(0, visibleCount);
+  const remainingCount = filteredTickets.length - visibleTickets.length;
 
   return (
     <section id="catalog" className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -104,9 +117,32 @@ export default function CatalogSection({
       </div>
 
       {filteredTickets.length > 0 ? (
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredTickets.map((ticket) => <TicketCard key={ticket.slug} ticket={ticket} usdRate={usdRate} />)}
-        </div>
+        <>
+          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleTickets.map((ticket) => <TicketCard key={ticket.slug} ticket={ticket} usdRate={usdRate} />)}
+          </div>
+          {remainingCount > 0 && (
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setVisibleState({ key: filterKey, count: visibleCount + PAGE_SIZE })}
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-slate-800 shadow-xs transition hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700"
+              >
+                <ChevronDown className="h-4 w-4 text-sky-600" />
+                Показать ещё (осталось {remainingCount})
+              </button>
+              {remainingCount > PAGE_SIZE && (
+                <button
+                  type="button"
+                  onClick={() => setVisibleState({ key: filterKey, count: filteredTickets.length })}
+                  className="rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition hover:text-sky-700"
+                >
+                  Показать все {filteredTickets.length}
+                </button>
+              )}
+            </div>
+          )}
+        </>
       ) : (
         <div className="mt-12 rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
           <p className="text-base font-semibold text-slate-700">По вашему запросу ничего не найдено</p>

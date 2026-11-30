@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { X, CheckCircle2, Loader2, Minus, Plus, MessageCircle } from "lucide-react";
 import { ExcursionTariff } from "@/data/excursions";
 import { convertUsdToRub, formatRub, SITE_CONFIG } from "@/data/tickets";
@@ -26,28 +27,39 @@ export default function ExcursionOrderModal({
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [comment, setComment] = useState("");
+  const [agreed, setAgreed] = useState(true);
   const [loading, setLoading] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (tariffs[0]) setTariffId(tariffs[0].id);
-    setOrderId(null);
-    setError(null);
-  }, [title, tariffs, isOpen]);
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen || tariffs.length === 0) return null;
 
   const selected = tariffs.find((t) => t.id === tariffId) || tariffs[0];
   const isUnit = selected.pricingType === "per_unit";
+  const effectiveChildren = selected.childUsd ? children : 0;
   const adultRub = convertUsdToRub(selected.adultUsd, usdRate);
   const childRub = selected.childUsd ? convertUsdToRub(selected.childUsd, usdRate) : 0;
-  const totalUsd = isUnit ? units * selected.adultUsd : adults * selected.adultUsd + children * (selected.childUsd || 0);
-  const totalRub = isUnit ? units * adultRub : adults * adultRub + children * childRub;
+  const totalUsd = isUnit
+    ? units * selected.adultUsd
+    : adults * selected.adultUsd + effectiveChildren * (selected.childUsd || 0);
+  const totalRub = isUnit ? units * adultRub : adults * adultRub + effectiveChildren * childRub;
   const minDate = new Date().toISOString().split("T")[0];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (!agreed) {
+      setError("Подтвердите согласие с политикой конфиденциальности и офертой");
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -56,7 +68,7 @@ export default function ExcursionOrderModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           regionName, ticketTitle: title, tariffName: selected.name, date,
-          adults: isUnit ? 0 : adults, children: isUnit ? 0 : children, units: isUnit ? units : undefined,
+          adults: isUnit ? 0 : adults, children: isUnit ? 0 : effectiveChildren, units: isUnit ? units : undefined,
           totalRub, totalUsd, customerName: name, customerPhone: phone, customerEmail: email, comment,
         }),
       });
@@ -71,9 +83,14 @@ export default function ExcursionOrderModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-5 w-5" /></button>
+        <button type="button" onClick={onClose} aria-label="Закрыть окно" className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><X className="h-5 w-5" /></button>
         {orderId ? (
           <div className="py-4 text-center">
             <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
@@ -139,6 +156,15 @@ export default function ExcursionOrderModal({
               <input type="tel" required placeholder="Телефон (WhatsApp / Telegram)" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
               <input type="email" required placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
               <input type="text" placeholder="Название отеля и пожелания" value={comment} onChange={(e) => setComment(e.target.value)} className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
+              <label className="flex items-start gap-2 pt-1 text-xs text-slate-500">
+                <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} className="mt-0.5 rounded border-slate-300 text-sky-600" />
+                <span>
+                  Согласен с{" "}
+                  <Link href="/offer" onClick={onClose} className="text-sky-600 underline">офертой</Link>{" "}
+                  и{" "}
+                  <Link href="/privacy" onClick={onClose} className="text-sky-600 underline">политикой конфиденциальности</Link>
+                </span>
+              </label>
             </div>
             {error && <p className="rounded-lg bg-red-50 p-2 text-xs text-red-600">{error}</p>}
             <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3.5 text-sm font-bold text-white hover:bg-sky-700 disabled:opacity-60">

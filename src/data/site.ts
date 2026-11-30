@@ -6,10 +6,9 @@ export const SITE_CONFIG = {
   whatsappUrl: "https://wa.me/971528537681",
   telegramUrl: "https://t.me/shantours",
   telegramHandle: "@shantours",
-  instagramUrl:
-    "https://www.instagram.com/shantours?bqrl=ZzFmczBxbzBhOGFu&utm_source=qr",
+  instagramUrl: "https://www.instagram.com/shantours/",
   instagramHandle: "@shantours",
-  vkUrl: "https://m.vk.ru/shantours_group",
+  vkUrl: "https://vk.com/shantours_group",
   phoneDisplay: "+971 52 853 7681",
   email: "tourdubaisales@gmail.com",
   legalEntity: "ИП Байсунгурова Райса Анварпашаевна",
