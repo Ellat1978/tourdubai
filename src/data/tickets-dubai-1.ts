@@ -37,6 +37,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "09:00–20:00",
     rating: 4.9,
     reviewsCount: 164,
+    image: "/images/the-view-palm-jumeirah.jpg",
     gradientFallback: "from-sky-500 via-cyan-600 to-slate-900",
     tariffs: [
       { id: "view-std-nonprime", name: "Стандартный · non prime", description: "09:00–15:00 и 19:00–20:00", adultUsd: 30, childUsd: 21 },
@@ -61,6 +62,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "09:00–21:00",
     rating: 4.8,
     reviewsCount: 210,
+    image: "/images/dubai-frame.jpg",
     gradientFallback: "from-amber-500 via-yellow-600 to-slate-900",
     tariffs: [{ id: "frame-std", name: "Стандартный", description: "Подъём на мост со стеклянным полом и галереи", adultUsd: 15, childUsd: 10 }],
     description: ["Знаменитая рамка высотой 150 м в парке Забиль."],
@@ -80,6 +82,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "10:00–21:00",
     rating: 4.8,
     reviewsCount: 132,
+    image: "/images/sky-views.jpg",
     gradientFallback: "from-indigo-600 via-sky-600 to-slate-900",
     tariffs: [
       { id: "sky-slide", name: "Площадка + стеклянная горка", description: "Обсерватория и 1 спуск по прозрачной горке", adultUsd: 24, childUsd: 19 },
@@ -102,6 +105,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "11:00–20:00",
     rating: 4.8,
     reviewsCount: 175,
+    image: "/images/motiongate.jpg",
     gradientFallback: "from-amber-600 via-red-600 to-slate-900",
     tariffs: [
       { id: "mg-1park", name: "1 парк (Motiongate)", description: "Весь день в парке", adultUsd: 81, childUsd: 81 },
@@ -124,6 +128,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "11:00–18:00",
     rating: 4.8,
     reviewsCount: 142,
+    image: "/images/legoland.jpg",
     gradientFallback: "from-yellow-500 via-amber-600 to-red-700",
     tariffs: [
       { id: "lego-1park", name: "1 парк (Legoland)", description: "Весь день в парке", adultUsd: 81, childUsd: 81 },
@@ -146,6 +151,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "10:00–17:00 · в среду закрыт",
     rating: 4.7,
     reviewsCount: 98,
+    image: "/images/legoland-water-park.jpg",
     gradientFallback: "from-sky-400 via-blue-500 to-indigo-700",
     tariffs: [
       { id: "legowp-1park", name: "1 парк (Legoland Water Park)", description: "Весь день в аквапарке", adultUsd: 81, childUsd: 81 },
@@ -169,6 +175,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     rating: 4.8,
     reviewsCount: 84,
     badge: "Новинка",
+    image: "/images/real-madrid-world.jpg",
     gradientFallback: "from-slate-800 via-blue-900 to-amber-700",
     tariffs: [
       { id: "rmw-1park", name: "1 парк (Real Madrid World)", description: "Весь день в парке", adultUsd: 81, childUsd: 81 },
@@ -261,6 +268,7 @@ export const DUBAI_TICKETS_1: TicketItem[] = [
     duration: "10:00–21:00",
     rating: 4.7,
     reviewsCount: 112,
+    image: "/images/dubai-garden-glow.jpg",
     gradientFallback: "from-purple-600 via-pink-600 to-slate-900",
     tariffs: [{ id: "glow-std", name: "Стандартный", description: "Входной билет в парк", adultUsd: 20, childUsd: 20 }],
     description: ["Световые инсталляции и интерактивная зона динозавров."],
