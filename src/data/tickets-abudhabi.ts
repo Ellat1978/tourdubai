@@ -41,6 +41,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "12:00–20:00",
     rating: 4.9,
     reviewsCount: 245,
+    image: "/images/warner-bros-world.jpg",
     gradientFallback: "from-blue-600 via-indigo-700 to-slate-900",
     tariffs: [
       { id: "wb-1d", name: "Билет + бесплатный обед", description: "6 тематических зон + обед", adultUsd: 94, childUsd: 94 },
@@ -63,6 +64,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     rating: 4.9,
     reviewsCount: 195,
     badge: "Новинка",
+    image: "/images/seaworld-abu-dhabi.jpg",
     gradientFallback: "from-cyan-600 via-blue-700 to-slate-900",
     tariffs: [
       { id: "sw-base", name: "Без питания", description: "Входной билет на весь день", adultUsd: 100, childUsd: 100 },
@@ -85,6 +87,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "10:00–19:00",
     rating: 4.8,
     reviewsCount: 180,
+    image: "/images/yas-waterworld.jpg",
     gradientFallback: "from-teal-500 via-cyan-600 to-blue-900",
     tariffs: [
       { id: "yw-1d", name: "Билет + бесплатный обед", description: "Весь день в аквапарке + обед", adultUsd: 94, childUsd: 94 },
@@ -125,6 +128,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     rating: 4.9,
     reviewsCount: 154,
     badge: "Новинка",
+    image: "/images/teamlab-phenomena.jpg",
     gradientFallback: "from-amber-500 via-orange-600 to-rose-900",
     tariffs: [{ id: "tl-std", name: "Входной билет (по записи)", description: "Время посещения резервируется заранее", adultUsd: 45, childUsd: 15 }],
     description: ["Интерактивные арт-инсталляции нового поколения."],
@@ -160,6 +164,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "10:00–18:30 (Пт–Вс 20:30)",
     rating: 4.9,
     reviewsCount: 86,
+    image: "/images/natural-history-museum-abu-dhabi.jpg",
     gradientFallback: "from-stone-600 via-amber-700 to-slate-900",
     tariffs: [{ id: "nhm-ad", name: "Взрослый билет (18+)", description: "До 18 лет бесплатно", adultUsd: 18, childUsd: 0 }],
     description: ["Музей естествознания в культурном районе Саадият."],
@@ -177,6 +182,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "10:00–20:00",
     rating: 4.9,
     reviewsCount: 92,
+    image: "/images/zayed-national-museum.jpg",
     gradientFallback: "from-amber-600 via-stone-700 to-slate-900",
     tariffs: [{ id: "znm-ad", name: "Взрослый билет (18+)", description: "До 18 лет бесплатно", adultUsd: 18, childUsd: 0 }],
     description: ["История Эмиратов и наследие шейха Зайда."],
@@ -194,6 +200,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "10:00–18:00",
     rating: 4.8,
     reviewsCount: 54,
+    image: "/images/guggenheim-abu-dhabi.jpg",
     gradientFallback: "from-slate-700 via-stone-600 to-slate-900",
     tariffs: [{ id: "gug-ad", name: "Взрослый билет (18+)", description: "До 18 лет бесплатно", adultUsd: 18, childUsd: 0 }],
     description: ["Крупнейший музей Гуггенхайма по проекту Фрэнка Гери."],
@@ -229,6 +236,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "09:00–20:00",
     rating: 4.8,
     reviewsCount: 134,
+    image: "/images/emirates-zoo.jpg",
     gradientFallback: "from-amber-600 via-yellow-700 to-stone-900",
     tariffs: [
       { id: "ez-exp", name: "Билет «Explorer» (все шоу с животными)", description: "Вход в зоопарк и шоу", adultUsd: 35, childUsd: 35 },
@@ -251,6 +259,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "10:00–22:00",
     rating: 4.9,
     reviewsCount: 170,
+    image: "/images/national-aquarium-abu-dhabi.jpg",
     gradientFallback: "from-blue-600 via-cyan-700 to-slate-950",
     tariffs: [
       { id: "na-gen", name: "Стандартный (General Admission)", description: "10 тематических зон", adultUsd: 30, childUsd: 30 },
@@ -272,6 +281,7 @@ export const ABU_DHABI_TICKETS: TicketItem[] = [
     duration: "17 или 30 мин",
     rating: 4.9,
     reviewsCount: 64,
+    image: "/images/helicopter-abu-dhabi.jpg",
     gradientFallback: "from-cyan-700 via-sky-800 to-slate-950",
     tariffs: [
       { id: "had-17g", name: "17 мин — с группой (1 место)", description: "Места впереди +$55", adultUsd: 192, childUsd: 192 },
