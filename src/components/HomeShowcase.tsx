@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  Search, CreditCard, Zap, ShieldCheck, Headphones, ArrowRight, MapPin, Star, Compass, FileDown,
+  Search, CreditCard, Zap, ShieldCheck, Headphones, ArrowRight, MapPin, Compass, FileDown,
 } from "lucide-react";
 import { Category, Emirate, TICKETS, formatRub, getMinAdultPriceRub } from "@/data/tickets";
 import { DepartureRegionId } from "@/data/excursions";
@@ -99,7 +99,6 @@ export default function HomeShowcase({ usdRate, cbrRate }: HomeShowcaseProps) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs font-medium text-slate-200 sm:text-sm">
-              <div className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-amber-400 text-amber-400" /><span>4.9 средняя оценка</span></div>
               <div>Официальные партнёры</div>
               <Link href="/tickets/burj-khalifa" className="font-semibold text-sky-300 underline decoration-sky-400/50 underline-offset-4 hover:text-white">
                 Бурдж-Халифа от {formatRub(burjMinPrice)} →
