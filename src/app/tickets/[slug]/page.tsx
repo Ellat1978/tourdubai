@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, MapPin, Clock, Star, CheckCircle2, XCircle, AlertCircle, Navigation } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, CheckCircle2, XCircle, AlertCircle, Navigation } from "lucide-react";
 import { getTicketBySlug, getMinAdultPriceRub, convertUsdToRub, formatRub, TICKETS } from "@/data/tickets";
 import { getLiveUsdRate } from "@/lib/currency";
 import { SITE_URL } from "@/lib/site";
@@ -53,7 +53,6 @@ export default async function TicketPage({ params }: { params: Promise<{ slug: s
     "@context": "https://schema.org", "@type": "Product", name: ticket.title, description: ticket.subtitle,
     image: `${SITE_URL}${ticket.image || "/images/hero-dubai.jpg"}`, category: ticket.category,
     offers: { "@type": "AggregateOffer", priceCurrency: "RUB", lowPrice, highPrice, offerCount: ticket.tariffs.length, availability: "https://schema.org/InStock", url: `${SITE_URL}/tickets/${ticket.slug}` },
-    aggregateRating: { "@type": "AggregateRating", ratingValue: ticket.rating, reviewCount: ticket.reviewsCount },
   };
 
   return (
@@ -68,9 +67,6 @@ export default async function TicketPage({ params }: { params: Promise<{ slug: s
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-lg bg-sky-100 px-2.5 py-1 text-xs font-bold text-sky-800">{ticket.category}</span>
           {ticket.badge && <span className="rounded-lg bg-amber-500 px-2.5 py-1 text-xs font-bold text-white">{ticket.badge}</span>}
-          <span className="ml-1 inline-flex items-center gap-1 text-sm font-semibold text-slate-700">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" /> {ticket.rating} ({ticket.reviewsCount} отзывов)
-          </span>
         </div>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{ticket.title}</h1>
         <p className="mt-2 text-base text-slate-600 sm:text-lg">{ticket.subtitle}</p>

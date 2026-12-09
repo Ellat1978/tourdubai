@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Star, Clock, ChevronRight } from "lucide-react";
+import { MapPin, Clock, ChevronRight } from "lucide-react";
 import { TicketItem, getMinAdultPriceRub, formatRub } from "@/data/tickets";
 import TicketImage from "./TicketImage";
 
@@ -37,12 +37,6 @@ export default function TicketCard({
               {ticket.badge}
             </span>
           )}
-        </div>
-
-        <div className="absolute bottom-3 right-3 flex items-center gap-1 rounded-lg bg-slate-900/75 px-2 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-          <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-          <span>{ticket.rating}</span>
-          <span className="text-slate-300">({ticket.reviewsCount})</span>
         </div>
       </div>
 

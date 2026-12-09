@@ -1,8 +1,9 @@
-import { MessageCircle, Send, Star, Quote } from "lucide-react";
+import { MessageCircle, Send } from "lucide-react";
 import { getLiveUsdRate } from "@/lib/currency";
-import { REVIEWS, SITE_CONFIG } from "@/data/tickets";
+import { SITE_CONFIG } from "@/data/tickets";
 import { SITE_URL } from "@/lib/site";
 import HomeShowcase from "@/components/HomeShowcase";
+import YandexReviews from "@/components/YandexReviews";
 
 export const revalidate = 3600;
 
@@ -81,34 +82,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="border-t border-slate-200 bg-slate-50 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-sky-600">Проверено путешественниками</span>
-              <h2 className="mt-1.5 text-2xl font-extrabold text-slate-900 sm:text-3xl">Отзывы наших туристов</h2>
-            </div>
-            <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 shadow-xs">
-              <Star className="h-4 w-4 fill-amber-400 text-amber-400" /><span>4.9 из 5 на основе реальных заказов</span>
-            </div>
-          </div>
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {REVIEWS.map((review) => (
-              <div key={review.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-0.5">{Array.from({ length: review.rating }).map((_, i) => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}</div>
-                  <Quote className="h-5 w-5 text-slate-200" />
-                </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-slate-700">«{review.text}»</p>
-                <div className="mt-5 border-t border-slate-100 pt-4">
-                  <div className="text-sm font-bold text-slate-900">{review.name} <span className="font-normal text-slate-400">• {review.city}</span></div>
-                  <div className="mt-0.5 text-xs font-medium text-sky-600">{review.park}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <YandexReviews />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-sky-600 to-blue-700 p-8 text-white shadow-lg sm:p-10 lg:flex-row lg:items-center">

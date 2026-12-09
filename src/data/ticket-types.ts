@@ -29,8 +29,8 @@ export interface TicketItem {
   category: Exclude<Category, "Все">;
   location: string;
   duration: string;
-  rating: number;
-  reviewsCount: number;
+  rating?: number;
+  reviewsCount?: number;
   badge?: string;
   image?: string;
   gradientFallback: string;
